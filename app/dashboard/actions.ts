@@ -1,0 +1,99 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { createAdmin } from "@/lib/supabase/admin";
+import { normalizePH } from "@/lib/phone";
+import { sendSms } from "@/lib/sms";
+import { scheduleFollowups } from "@/lib/followups";
+import { TAGS, SOURCES } from "@/lib/types";
+
+async function me() {
+  const supabase = await createClient();
+  const { data: agent } = await supabase.from("agents").select("id, slug, full_name").single();
+  if (!agent) redirect("/login");
+  return { supabase, agent };
+}
+const str = (f: FormData, k: string, max = 500) => String(f.get(k) ?? "").trim().slice(0, max);
+
+/** Manually add a lead (e.g. from a Messenger or FB comment) until those channels are connected. */
+export async function addLead(f: FormData) {
+  const { supabase, agent } = await me();
+  const name = str(f, "name", 80);
+  if (!name) return;
+  const source = (SOURCES as readonly string[]).includes(str(f, "source")) ? str(f, "source") : "other";
+  const phone = normalizePH(str(f, "phone", 20));
+  const consent = f.get("consent") === "on";
+  const { data: lead } = await supabase.from("leads").insert({
+    agent_id: agent.id, name, phone, source, tag: "Hot", sms_opt_in: consent && !!phone,
+  }).select("id").single();
+  const first = str(f, "message", 1000);
+  if (lead && first) await supabase.from("messages").insert({ agent_id: agent.id, lead_id: lead.id, direction: "in", channel: source, body: first });
+  if (lead && consent && phone) await scheduleFollowups(createAdmin(), agent.id, lead.id);
+  revalidatePath("/dashboard");
+  if (lead) redirect(`/dashboard/leads/${lead.id}`);
+}
+
+export async function setTag(f: FormData) {
+  const { supabase } = await me();
+  const tag = str(f, "tag");
+  if (!(TAGS as readonly string[]).includes(tag)) return;
+  const id = str(f, "id");
+  await supabase.from("leads").update({ tag }).eq("id", id);
+  // Closed or cold leads stop receiving the automatic sequence.
+  if (["Reserved", "Sold", "Cold"].includes(tag))
+    await createAdmin().from("followup_jobs").update({ status: "skipped" }).eq("lead_id", id).eq("status", "queued");
+  revalidatePath(`/dashboard/leads/${id}`);
+}
+
+/** Log a message, a note, or send an SMS. Anything but a note counts as a follow-up. */
+export async function logMessage(f: FormData) {
+  const { supabase, agent } = await me();
+  const id = str(f, "id"), body = str(f, "body", 1000), kind = str(f, "kind");
+  if (!body) return;
+  const { data: lead } = await supabase.from("leads").select("phone").eq("id", id).single();
+  if (!lead) return;
+  let channel = str(f, "channel") || "other";
+  if (kind === "sms") {
+    if (!lead.phone) return;
+    const r = await sendSms(lead.phone, body);
+    if (!r.ok) throw new Error(r.error);
+    channel = "sms";
+  }
+  const direction = kind === "note" ? "note" : kind === "in" ? "in" : "out";
+  await supabase.from("messages").insert({ agent_id: agent.id, lead_id: id, direction, channel, body });
+  if (direction === "out") await supabase.from("leads").update({ last_contact_at: new Date().toISOString() }).eq("id", id);
+  revalidatePath(`/dashboard/leads/${id}`);
+}
+
+export async function markContacted(f: FormData) {
+  const { supabase } = await me();
+  const id = str(f, "id");
+  await supabase.from("leads").update({ last_contact_at: new Date().toISOString() }).eq("id", id);
+  revalidatePath("/dashboard");
+  revalidatePath(`/dashboard/leads/${id}`);
+}
+
+export async function setBooking(f: FormData) {
+  const { supabase } = await me();
+  const status = str(f, "status");
+  if (!["pending", "confirmed", "done", "no-show", "cancelled"].includes(status)) return;
+  await supabase.from("bookings").update({ status }).eq("id", str(f, "id"));
+  revalidatePath(`/dashboard/leads/${str(f, "lead")}`);
+}
+
+export async function saveSteps(f: FormData) {
+  const { supabase, agent } = await me();
+  const rows = [0, 1, 3, 7].map((d) => ({
+    agent_id: agent.id, day_offset: d,
+    body: str(f, `body${d}`, 480), active: f.get(`active${d}`) === "on",
+  })).filter((r) => r.body);
+  await supabase.from("followup_steps").upsert(rows, { onConflict: "agent_id,day_offset" });
+  revalidatePath("/dashboard/followups");
+}
+
+export async function signOut() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/login");
+}

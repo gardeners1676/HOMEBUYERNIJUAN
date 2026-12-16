@@ -1,0 +1,29 @@
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import { signOut } from "./actions";
+import "./dash.css";
+
+export default async function DashLayout({ children }: LayoutProps<"/dashboard">) {
+  const supabase = await createClient();
+  const { data: agent } = await supabase.from("agents").select("slug, full_name").maybeSingle();
+  const root = process.env.ROOT_DOMAIN ?? "homebuyernijuan.ph";
+  return (
+    <div className="shell">
+      <aside className="side">
+        <div className="brand"><i>H</i>HomeBuyer ni Juan</div>
+        <Link href="/dashboard">Lead Inbox</Link>
+        <Link href="/dashboard/followups">Auto Follow-Up</Link>
+        {agent && <a href={`https://${agent.slug}.${root}`}>Mini-site ko</a>}
+        <form action={signOut}><button type="submit" style={{ marginTop: 8 }}>Log out</button></form>
+      </aside>
+      <main className="page">
+        {agent ? children : (
+          <div className="card">
+            <h1>Wala pang agent profile</h1>
+            <p className="muted">Naka-login ka, pero walang agent na naka-link sa email mo. Siguraduhing pareho ang email mo sa agents table (tingnan ang README).</p>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HomeBuyer ni Juan</title>
+<meta name="claude:search" content="Landing page and clickable prototype for HomeBuyer ni Juan, a subscription tool for Filipino real estate agents and brokers. Visitors read the features in Taglish, try a working demo of a unified lead inbox, an automatic follow-up sequence, one-click listing posting with a loan computation, and a team dashboard, then compare monthly or annual pricing. Dark navy page with sky blue and pink accents, like a SaaS product site or CRM demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f3157;--card:#123a66;--line:#25507f;--ink:#f3f8ff;--mute:#a9c3df;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#5fe3a1}
+:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--bg2:#eef6fd;--card:#ffffff;--line:#cfe0f1;--ink:#0a2540;--mute:#4b6684;--sky:#0b6fb8;--pink:#e0336a;--ok:#0f8f57}
+@media (prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#ffffff;--bg2:#eef6fd;--card:#ffffff;--line:#cfe0f1;--ink:#0a2540;--mute:#4b6684;--sky:#0b6fb8;--pink:#e0336a;--ok:#0f8f57}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:300;letter-spacing:-.02em}
+h1 b{font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);font-weight:300;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding-block:clamp(36px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.mute{color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;padding:0 18px;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn{background:var(--pink);border-color:var(--pink);color:#fff;display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600}
+.ghost{display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);font-weight:600}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--pink);display:inline-grid;place-items:center;font-style:normal;color:#fff;font-size:15px}
+nav .links{display:flex;gap:18px;margin-left:auto;overflow-x:auto}
+nav .links a{text-decoration:none;color:var(--mute);white-space:nowrap}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:720px){nav .links{display:none}nav .btn{margin-left:auto}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:18px}
+.stats b{display:block;font-size:30px;font-weight:800;color:var(--sky)}
+/* app frame */
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);overflow:hidden}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.bar span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar em{margin-left:8px;font-style:normal}
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px;border-bottom:1px solid var(--line)}
+.tabs button{white-space:nowrap;flex:none}
+.tabs button[aria-selected=true]{background:var(--sky);border-color:var(--sky);color:#0a2540}
+.pane{display:none;padding:16px}
+.pane.on{display:block}
+/* inbox */
+.inbox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:14px;min-height:400px}
+@media(max-width:640px){.inbox{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.filters button{min-height:36px;padding:0 12px;font-size:14px}
+.filters button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.leads{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:420px;overflow:auto}
+.leads li button{width:100%;text-align:left;border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-height:56px;font-weight:400}
+.leads li button.sel{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,transparent)}
+.ch{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+.nm{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv{font-size:13px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-Hot{background:#ff5c8a33;color:var(--pink)}.t-Warm{background:#ffb40033;color:#e09a00}.t-Cold{background:#8fd3ff33;color:var(--sky)}.t-Tripping{background:#b98cff33;color:#a878ff}.t-Reserved{background:#5fe3a133;color:var(--ok)}.t-Sold{background:#ffffff22;color:var(--mute)}
+.chat{border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;min-height:400px}
+.chat header{padding:12px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chat header select{width:auto;padding:6px 10px;margin-left:auto}
+.msgs{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:300px}
+.m{max-width:82%;padding:8px 12px;border-radius:14px;font-size:15px}
+.m.in{background:var(--bg2);align-self:flex-start;border:1px solid var(--line)}
+.m.out{background:var(--sky);color:#0a2540;align-self:flex-end}
+.m.bot{background:color-mix(in srgb,var(--pink) 18%,transparent);border:1px dashed var(--pink);align-self:flex-end}
+.m small{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.compose input{flex:1 1 180px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}
+.quick button{min-height:34px;font-size:13px;padding:0 10px}
+.remind{background:color-mix(in srgb,var(--pink) 14%,transparent);border:1px solid var(--pink);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.remind button{min-height:36px;font-size:13px;margin-left:auto;background:var(--pink);color:#fff;border-color:var(--pink)}
+/* sequence */
+.seq{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:14px}
+.step .day{font-size:28px;font-weight:800;color:var(--sky);line-height:1}
+.step .day small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.step textarea{min-height:64px;resize:vertical;margin-top:6px}
+.sw{position:relative;width:52px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0;min-height:30px}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:.2s}
+.sw[aria-checked=true]{background:var(--ok);border-color:var(--ok)}
+.sw[aria-checked=true]::after{left:25px;background:#fff}
+.track{display:flex;gap:4px;margin:6px 0 14px}
+.track div{height:8px;flex:1;border-radius:4px;background:var(--line)}
+.track div.on{background:var(--pink)}
+/* post */
+.post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:700px){.post{grid-template-columns:minmax(0,1fr)}}
+.post label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.dest{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dest li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dest li .st{margin-left:auto;font-size:13px;color:var(--mute)}
+.dest li.done .st{color:var(--ok);font-weight:600}
+.dest li.go .st{color:var(--sky)}
+.cap{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;margin-top:10px}
+.comp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.comp div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.comp b{display:block;font-size:20px;color:var(--sky)}
+.comp span{font-size:12px;color:var(--mute)}
+/* team */
+.agents{display:grid;gap:10px}
+.ag{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:12px;align-items:center}
+@media(max-width:560px){.ag{grid-template-columns:80px minmax(0,1fr) 70px}}
+.ag .b{height:24px;border-radius:6px;background:var(--line);overflow:hidden}
+.ag .b i{display:block;height:100%;background:var(--sky)}
+.ag.low .b i{background:var(--pink)}
+.ag em{font-style:normal;font-size:13px;color:var(--mute);text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpis b{display:block;font-size:26px;font-weight:800}
+.kpis span{font-size:13px;color:var(--mute)}
+.protect{margin-top:16px;border:1px solid var(--ok);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.protect button{margin-left:auto}
+/* problems & features */
+.prob{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border-radius:16px;overflow:hidden;margin-top:24px}
+@media(max-width:900px){.prob{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.prob{grid-template-columns:minmax(0,1fr)}}
+.prob div{background:var(--bg);padding:22px}
+.prob b{display:block;font-size:40px;font-weight:300;color:var(--pink);line-height:1;margin-bottom:10px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:28px}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat section h3{color:var(--sky);font-size:15px;font-weight:800;margin-bottom:12px}
+.feat ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.feat li b{display:block}
+.feat li span{color:var(--mute);font-size:15px}
+.feat .star{grid-column:span 2;background:var(--card);border:1px solid var(--pink);border-radius:16px;padding:22px}
+@media(max-width:560px){.feat .star{grid-column:auto}}
+.feat .star h3{color:var(--pink)}
+/* pricing */
+.per{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin:10px 0 26px}
+.per button{border:0;min-height:40px}
+.per button[aria-pressed=true]{background:var(--sky);color:#0a2540}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;background:var(--bg)}
+.plan.best{border:2px solid var(--pink);background:var(--card);position:relative}
+.plan.best::before{content:"Best seller";position:absolute;top:-13px;left:24px;background:var(--pink);color:#fff;font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px}
+.price{font-size:46px;font-weight:800;line-height:1;margin:10px 0 2px}
+.price small{font-size:16px;font-weight:400;color:var(--mute)}
+.plan ul{padding-left:18px;margin:16px 0 22px;flex:1}
+.plan li{margin-bottom:6px}
+.plan .btn,.plan .ghost{justify-content:center}
+.pay{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.pay span{border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-weight:600}
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:800px){.why{grid-template-columns:minmax(0,1fr)}}
+.vault{display:grid;gap:8px}
+.vault div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;gap:10px}
+.vault b{font-size:22px;color:var(--sky)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:32px}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;transition:.3s;z-index:9;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);max-width:440px;width:92vw;padding:24px}
+dialog::backdrop{background:rgba(5,15,30,.6)}
+dialog form{display:grid;gap:10px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>H</i>HomeBuyer ni Juan</a>
+  <div class="links"><a href="#demo">Demo</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <a class="btn" href="#pricing">Subukan nang libre</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1>Lahat ng buyer mo, <b>isang inbox lang.</b> Hindi na sayang ang inquiry.</h1>
+    <p class="mute" style="font-size:18px">Para sa real estate agents at brokers sa Pilipinas. FB, Messenger, TikTok, Viber, SMS at website mo, pasok lahat sa HomeBuyer ni Juan. Auto-reply sa loob ng 10 segundo, auto follow-up sa Day 1, 3 at 7, at isang upload lang para ma-post ang listing mo kahit saan.</p>
+    <div class="cta"><a class="btn" href="#pricing">Simulan sa ₱499/buwan</a><a class="ghost" href="#demo">Subukan ang demo</a></div>
+    <div class="stats">
+      <div><b>6</b><span class="small">channels, isang inbox</span></div>
+      <div><b>10s</b><span class="small">auto-reply kahit tulog ka</span></div>
+      <div><b>1</b><span class="small">upload, lahat ng groups</span></div>
+    </div>
+  </div>
+
+  <div class="app" id="demo" aria-label="HomeBuyer ni Juan demo">
+    <div class="bar"><span></span><span></span><span></span><em>app.homebuyernijuan.ph · Demo account</em></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-p="p-inbox" id="t-inbox">Lead Inbox</button>
+      <button role="tab" aria-selected="false" data-p="p-seq" id="t-seq">Auto Follow-Up</button>
+      <button role="tab" aria-selected="false" data-p="p-post" id="t-post">1-Click Post</button>
+      <button role="tab" aria-selected="false" data-p="p-team" id="t-team">Team Dashboard</button>
+    </div>
+
+    <div class="pane on" id="p-inbox" role="tabpanel">
+      <div class="remind" id="remind"></div>
+      <div class="inbox">
+        <div>
+          <div class="filters" id="filters"></div>
+          <ul class="leads" id="leads"></ul>
+        </div>
+        <div class="chat">
+          <header><b id="cName"></b><span class="small" id="cMeta"></span>
+            <select id="cTag" aria-label="Lead tag"></select></header>
+          <div class="msgs" id="msgs" aria-live="polite"></div>
+          <div class="quick" id="quick"></div>
+          <form class="compose" id="compose"><input id="cInput" placeholder="Mag-type ng reply…" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+        </div>
+      </div>
+      <p class="small" style="margin:10px 0 0">Sample leads lang ito para sa demo. Subukan: mag-send ng message, palitan ang tag, o i-click ang quick replies.</p>
+    </div>
+
+    <div class="pane" id="p-seq" role="tabpanel">
+      <h3>Smart Follow-Up sequence</h3>
+      <p class="mute" style="font-size:15px">Parang Netflix reminder: ang system na mismo ang magpapadala. I-edit ang message o i-off ang step.</p>
+      <div class="track" id="track"></div>
+      <div class="seq" id="seq"></div>
+      <div class="cta"><button class="btn" id="simSeq" type="button">I-simulate ang 7 araw</button></div>
+      <div class="msgs" id="simOut" style="max-height:none;padding:0"></div>
+    </div>
+
+    <div class="pane" id="p-post" role="tabpanel">
+      <div class="post">
+        <form id="pform">
+          <label for="pModel">Model / Unit</label>
+          <input id="pModel" value="Bernice Townhouse">
+          <div class="row2">
+            <div><label for="pLoc">Location</label><input id="pLoc" value="Gen. Trias, Cavite"></div>
+            <div><label for="pType">Template</label><select id="pType"><option>RFO</option><option>NON-RFO</option><option>Promo</option><option>Christmas Deals</option></select></div>
+          </div>
+          <div class="row2">
+            <div><label for="pPrice">TCP (₱)</label><input id="pPrice" type="number" inputmode="numeric" value="2850000"></div>
+            <div><label for="pDown">Downpayment %</label><input id="pDown" type="number" inputmode="decimal" value="10"></div>
+          </div>
+          <div class="row2">
+            <div><label for="pFin">Financing</label><select id="pFin"><option value="6.25">Pag-IBIG</option><option value="7.5">Bank</option><option value="14">In-house</option></select></div>
+            <div><label for="pYrs">Term (years)</label><select id="pYrs"><option>30</option><option>25</option><option>20</option><option>15</option><option>10</option><option>5</option></select></div>
+          </div>
+          <label for="pRate">Interest rate per year (%)</label>
+          <input id="pRate" type="number" step="0.01" inputmode="decimal" value="6.25">
+          <div class="comp" id="comp"></div>
+          <p class="small" style="margin-top:6px">Sample computation lang. Ang totoong rate ay depende sa Pag-IBIG, bangko o developer.</p>
+        </form>
+        <div>
+          <label>Saan ipo-post</label>
+          <ul class="dest" id="dest"></ul>
+          <div class="cta"><button class="btn" type="button" id="postBtn">I-post sa lahat</button></div>
+          <label>Auto-caption</label>
+          <div class="cap" id="cap"></div>
+          <button type="button" id="copyCap" style="margin-top:8px">Copy caption</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane" id="p-team" role="tabpanel">
+      <div class="kpis" id="kpis"></div>
+      <h3>Follow-ups this week, per agent</h3>
+      <p class="mute" style="font-size:15px">Kita mo kung sino masipag mag-follow up. Pink kapag kulang sa target na 40.</p>
+      <div class="agents" id="agents"></div>
+      <div class="protect" id="protect">
+        <span><b>Lead Protection.</b> <span class="mute" id="protTxt">Kapag umalis ang agent, naiiwan sa broker ang lahat ng leads at history.</span></span>
+        <button type="button" id="offboard">I-offboard si Rico</button>
+      </div>
+      <p class="small" style="margin-top:10px">Sample team data lang para sa demo.</p>
+    </div>
+  </div>
+</div></header>
+
+<section class="band alt" id="problem"><div class="wrap">
+  <h2>Kilala mo ba ’to, Boss?</h2>
+  <p class="mute">Apat na dahilan kung bakit nawawala ang benta, kahit ang dami ng nag-i-inquire.</p>
+  <div class="prob">
+    <div><b>“HM?”</b><h3>Nalulunod sa inquiries</h3><span class="mute">Messenger, FB comments, TikTok, SMS. Hindi na-reply, lumipat sa ibang agent si buyer.</span></div>
+    <div><b>10×</b><h3>Manual posting araw-araw</h3><span class="mute">Isa-isang post sa 10 FB groups, Marketplace at TikTok. Nakakapagod, nakakalimutan.</span></div>
+    <div><b>Day 3</b><h3>Walang paalala</h3><span class="mute">Walang system na magsasabing “3 days mo nang hindi na-follow up si Buyer Juan.”</span></div>
+    <div><b>0</b><h3>Leads na naiwan kay broker</h3><span class="mute">Pag umalis ang agent, dala niya lahat ng leads. Walang record ang team.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+  <h2>Lahat ng kailangan mo para magbenta</h2>
+  <p class="mute">Isang subscription. Lahat ng leads, listings at follow-up mo, nasa iisang lugar.</p>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<section class="band alt" id="pricing"><div class="wrap">
+  <h2>Presyong kaya ng kahit sinong agent</h2>
+  <p class="mute">Annual plan = 2 months FREE. Walang lock-in contract.</p>
+  <div class="per" role="group" aria-label="Billing period"><button type="button" id="mon" aria-pressed="true">Monthly</button><button type="button" id="ann" aria-pressed="false">Annual</button></div>
+  <div class="plans" id="plans"></div>
+  <div class="pay"><span class="mute">Auto-renew gamit ang</span><span>GCash</span><span>Maya</span><span>Credit / Debit card</span></div>
+</div></section>
+
+<section class="band" id="why"><div class="wrap why">
+  <div>
+    <h2>Ang Netflix ng real estate agents</h2>
+    <p class="mute">Habang tumatagal ka sa HomeBuyer ni Juan, lalong lumalaki ang halaga nito sa’yo. Nandito ang bawat usapan, bawat listing, at bawat sold unit mo. Kahit makalimutan mong magbayad, tuloy-tuloy ang auto-renew kaya hindi naaantala ang follow-ups mo.</p>
+    <p class="mute">Pwede kang mag-cancel anytime. Pero pag nag-cancel ka, hihinto ang auto follow-up at access sa history mo.</p>
+  </div>
+  <div class="app" style="padding:20px">
+    <h3>Ang benta mo, after 1 taon sa HomeBuyer ni Juan</h3>
+    <div class="vault">
+      <div><span>Leads na naka-record, kumpleto ang usapan</span><b>1,240</b></div>
+      <div><span>Auto follow-ups na naipadala</span><b>8,600</b></div>
+      <div><span>Listings na naka-post</span><b>96</b></div>
+      <div><span>Sold units sa portfolio mo</span><b>31</b></div>
+    </div>
+    <p class="small" style="margin:10px 0 0">Halimbawang bilang lang, hindi aktwal na resulta.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap" style="max-width:820px">
+  <h2>Mga tanong</h2>
+  <div id="faqs"></div>
+</div></section>
+
+<section class="band"><div class="wrap" style="text-align:center">
+  <h2>Huwag nang sayangin ang susunod na “HM?”</h2>
+  <p class="mute" style="margin-inline:auto">Simulan sa Starter, mag-upgrade kahit kailan.</p>
+  <div class="cta" style="justify-content:center"><a class="btn" href="#pricing">Pumili ng plan</a><a class="ghost" href="#demo">Balikan ang demo</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <a class="logo" href="#top"><i>H</i>HomeBuyer ni Juan</a>
+  <span class="small">Prototype para sa idea validation. Ang pangalan, presyo at features ay pwede pang magbago.</span>
+</div></footer>
+
+<dialog id="dlg"><form id="dform">
+  <h3 id="dTitle">Simulan ang Pro</h3>
+  <p class="mute" id="dSub" style="margin:0">7-day free trial. Walang bayad ngayon.</p>
+  <label for="dName" class="small">Pangalan</label><input id="dName" required autocomplete="name">
+  <label for="dMob" class="small">Mobile number</label><input id="dMob" required inputmode="tel" placeholder="09XX XXX XXXX">
+  <label for="dPay" class="small">Auto-renew gamit ang</label><select id="dPay"><option>GCash</option><option>Maya</option><option>Credit / Debit card</option></select>
+  <div style="display:flex;gap:10px;margin-top:8px"><button class="btn" type="submit">Mag-sign up</button><button type="button" id="dClose">Cancel</button></div>
+  <p class="small" style="margin:0">Prototype ito: walang data na ipapadala o sisingilin.</p>
+</form></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const peso=n=>'₱'+Math.round(n).toLocaleString('en-PH');
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)};
+
+/* tabs */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===b);$('#'+x.dataset.p).classList.toggle('on',x===b)})}));
+
+/* inbox */
+const CH={FB:['FB','#1877f2'],MS:['Msg','#a033ff'],TT:['TT','#111'],VB:['Vb','#7360f2'],SMS:['SMS','#0f9d58'],WEB:['Web','#ff5c8a']};
+const TAGS=['Hot','Warm','Cold','Tripping','Reserved','Sold'];
+const leads=[
+ {n:'Maria Santos',c:'MS',t:'Hot',ago:'2m',days:0,msgs:[['in','Hi, available pa po ba yung Bernice RFO?'],['bot','Hi Ma’am Maria! Available pa po. Gusto niyo po ba ng sample computation? 😊'.replace(' 😊','')],['in','Yes po, Pag-IBIG po sana.']]},
+ {n:'Juan Dela Cruz',c:'FB',t:'Warm',ago:'3d',days:3,msgs:[['in','HM?'],['bot','Hi Sir Juan! Nag-send po ako ng price at computation sa Messenger niyo.'],['out','Sir, kumusta po? May tanong pa po ba kayo sa computation?']]},
+ {n:'Grace Lim',c:'TT',t:'Tripping',ago:'1h',days:0,msgs:[['in','Pwede po mag-tripping this Saturday?'],['out','Yes po Ma’am! 10AM po okay lang ba?'],['in','Sige po, 10AM.'],['bot','Naka-book na po kayo: Sat 10AM, Danessa model house. Ire-remind ko po kayo Friday.']]},
+ {n:'Paolo Reyes',c:'VB',t:'Cold',ago:'8d',days:8,msgs:[['in','Magkano po monthly ng Danessa?'],['bot','Hi Sir Paolo! Nasa ₱15k–₱18k po depende sa downpayment. Send ko po full computation?']]},
+ {n:'Liza Mendoza',c:'SMS',t:'Reserved',ago:'1d',days:1,msgs:[['in','Nakapag-reserve na po ako via GCash.'],['out','Salamat po Ma’am Liza! Ise-send ko po ang requirements checklist.']]},
+ {n:'Ben Aquino',c:'WEB',t:'Hot',ago:'12m',days:0,msgs:[['in','From your website: I want to book a tripping for 2BR unit.'],['bot','Hi Sir Ben! Salamat po. Anong araw po kayo available ngayong week?']]},
+ {n:'Carla Ramos',c:'FB',t:'Sold',ago:'5d',days:5,msgs:[['in','Na-approve na po Pag-IBIG namin!'],['out','Congrats po Ma’am Carla! Welcome sa bagong bahay.']]}
+];
+let sel=0,filt='All';
+const quick=['Available pa po. Gusto niyo po ng computation?','Promo until Dec 31 lang po!','May tripping po kami Saturday, reserve ko kayo?','Ise-send ko po ang requirements.'];
+function renderRemind(){
+ const late=leads.filter(l=>l.days>=3&&!['Sold','Reserved'].includes(l.t));
+ const r=$('#remind');
+ if(!late.length){r.innerHTML='<span>Walang naiwang follow-up. Galing, Boss!</span>';return}
+ const l=late[0];
+ r.innerHTML=`<span><b>Boss,</b> ${l.days} days mo nang hindi na-follow up si ${esc(l.n.split(' ')[0])}.${late.length>1?` (+${late.length-1} pa)`:''}</span><button type="button" id="rGo">Follow up ngayon</button>`;
+ $('#rGo').onclick=()=>{sel=leads.indexOf(l);filt='All';renderAll();$('#cInput').focus()};
+}
+function renderFilters(){
+ $('#filters').innerHTML=['All',...TAGS].map(t=>`<button type="button" class="${t===filt?'on':''}" data-f="${t}">${t}${t==='All'?'':' '+leads.filter(l=>l.t===t).length}</button>`).join('');
+}
+function renderLeads(){
+ $('#leads').innerHTML=leads.map((l,i)=>({l,i})).filter(o=>filt==='All'||o.l.t===filt).map(({l,i})=>{const c=CH[l.c];const last=l.msgs[l.msgs.length-1][1];
+  return `<li><button type="button" class="${i===sel?'sel':''}" data-i="${i}"><span class="ch" style="background:${c[1]}">${c[0]}</span><span><span class="nm">${esc(l.n)}</span><span class="pv">${esc(last)}</span></span><span style="text-align:right"><span class="tag t-${l.t}">${l.t}</span><span class="pv" style="margin-top:2px">${l.ago}</span></span></button></li>`}).join('')||'<li class="small" style="padding:12px">Walang lead sa tag na ito.</li>';
+}
+function renderChat(){
+ const l=leads[sel];
+ $('#cName').textContent=l.n;
+ $('#cMeta').textContent='via '+({FB:'Facebook',MS:'Messenger',TT:'TikTok',VB:'Viber',SMS:'SMS',WEB:'Website'}[l.c]);
+ $('#cTag').innerHTML=TAGS.map(t=>`<option${t===l.t?' selected':''}>${t}</option>`).join('');
+ $('#msgs').innerHTML=l.msgs.map(([k,t])=>`<div class="m ${k}">${esc(t)}${k==='bot'?'<small>Auto-reply ni HomeBuyer ni Juan</small>':''}</div>`).join('');
+ $('#msgs').scrollTop=1e5;
+}
+function renderAll(){renderRemind();renderFilters();renderLeads();renderChat()}
+$('#quick').innerHTML=quick.map((q,i)=>`<button type="button" data-q="${i}">${esc(q.split(/[.!?]/)[0])}</button>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;renderFilters();renderLeads()}});
+$('#leads').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){sel=+b.dataset.i;renderLeads();renderChat()}});
+$('#cTag').addEventListener('change',e=>{leads[sel].t=e.target.value;renderAll();toast('Na-tag bilang '+e.target.value)});
+function send(t){const l=leads[sel];l.msgs.push(['out',t]);l.days=0;l.ago='ngayon';renderAll();
+ setTimeout(()=>{l.msgs.push(['in','Salamat po! Pag-iisipan ko po.']);if(leads[sel]===l)renderChat();renderLeads()},1200)}
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)send(quick[+b.dataset.q])});
+$('#compose').addEventListener('submit',e=>{e.preventDefault();const v=$('#cInput').value.trim();if(!v)return;$('#cInput').value='';send(v)});
+renderAll();
+
+/* sequence */
+const seq=[
+ {d:0,l:'Instant',t:'Hi po! Salamat sa inquiry. Available pa po. Ano pong pangalan niyo?',on:true},
+ {d:1,l:'Day 1',t:'Hi Ma’am, gusto niyo po ba ng computation? Pag-IBIG, bank o in-house po?',on:true},
+ {d:3,l:'Day 3',t:'Promo until Dec 31 lang po: ₱0 reservation fee at free move-in.',on:true},
+ {d:7,l:'Day 7',t:'May tripping po kami sa Saturday. I-reserve ko po ba kayo ng slot?',on:true}
+];
+function renderSeq(){
+ $('#seq').innerHTML=seq.map((s,i)=>`<div class="step"><div class="day">${s.d===0?'0s':'D'+s.d}<small>${s.l}</small></div><div><label class="small" for="sq${i}">Message</label><textarea id="sq${i}" data-i="${i}">${esc(s.t)}</textarea></div><button type="button" class="sw" role="switch" aria-checked="${s.on}" aria-label="${s.l} on or off" data-s="${i}"></button></div>`).join('');
+ $('#track').innerHTML=Array.from({length:8},(_,d)=>`<div class="${seq.some(s=>s.on&&s.d===d)?'on':''}" title="Day ${d}"></div>`).join('');
+}
+$('#seq').addEventListener('input',e=>{if(e.target.dataset.i)seq[+e.target.dataset.i].t=e.target.value});
+$('#seq').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){const s=seq[+b.dataset.s];s.on=!s.on;renderSeq()}});
+$('#simSeq').addEventListener('click',()=>{
+ const out=$('#simOut');out.innerHTML='<div class="m in">HM po yung Bernice?<small>Buyer, Day 0</small></div>';
+ seq.filter(s=>s.on).forEach((s,k)=>setTimeout(()=>{out.insertAdjacentHTML('beforeend',`<div class="m bot">${esc(s.t)}<small>Auto-sent, ${s.l}</small></div>`)},500*(k+1)));
+});
+renderSeq();
+
+/* posting */
+const dests=[['FB','FB Marketplace'],['FB','FB Groups (20)'],['TT','TikTok'],['WEB','Mini-website mo']];
+$('#dest').innerHTML=dests.map(([c,n],i)=>`<li id="d${i}"><span class="ch" style="background:${CH[c][1]}">${CH[c][0]}</span>${n}<span class="st">Handa na</span></li>`).join('');
+const fin={'6.25':'Pag-IBIG','7.5':'Bank','14':'In-house'};
+function calc(){
+ const P=+$('#pPrice').value||0,dp=(+$('#pDown').value||0)/100,r=(+$('#pRate').value||0)/1200,n=(+$('#pYrs').value)*12;
+ const loan=P*(1-dp),m=r?loan*r/(1-(1+r)**-n):loan/n;
+ $('#comp').innerHTML=`<div><b>${peso(P*dp)}</b><span>Downpayment</span></div><div><b>${peso(loan)}</b><span>Loanable</span></div><div><b>${peso(m)}</b><span>Monthly, ${$('#pYrs').value} yrs</span></div>`;
+ const T=$('#pType').value,head={RFO:'READY FOR OCCUPANCY!','NON-RFO':'PRE-SELLING, mas mura pa!',Promo:'PROMO ALERT!','Christmas Deals':'CHRISTMAS DEAL! Bagong bahay sa Pasko'}[T];
+ $('#cap').textContent=`${head}\n${$('#pModel').value} sa ${$('#pLoc').value}\n\nTCP: ${peso(P)}\nDP (${$('#pDown').value}%): ${peso(P*dp)}\n${fin[$('#pFin').value]||'Financing'}: approx ${peso(m)}/buwan for ${$('#pYrs').value} yrs\n\nI-message lang po ako para sa computation at tripping schedule!\n#RealEstatePH #HouseAndLot #${T.replace(/\W/g,'')}`;
+}
+$('#pFin').addEventListener('change',e=>{$('#pRate').value=e.target.value;calc()});
+$('#pform').addEventListener('input',calc);
+$('#pform').addEventListener('submit',e=>e.preventDefault());
+calc();
+$('#postBtn').addEventListener('click',()=>{
+ dests.forEach((_,i)=>{const li=$('#d'+i);li.className='go';li.querySelector('.st').textContent='Pino-post…';
+  setTimeout(()=>{li.className='done';li.querySelector('.st').textContent='Posted';if(i===dests.length-1)toast('Na-post sa lahat ng channels!')},700*(i+1))});
+});
+$('#copyCap').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#cap').textContent);toast('Na-copy ang caption')}catch(e){toast('Hindi ma-copy dito. I-select na lang ang text.')}});
+
+/* team */
+let team=[['Ana',58,14],['Mark',47,11],['Joy',41,9],['Rico',18,22],['Dennis',12,7]];
+function renderTeam(){
+ const tot=team.reduce((a,b)=>a+b[2],0),fu=team.reduce((a,b)=>a+b[1],0);
+ $('#kpis').innerHTML=`<div><b>${team.length}</b><span>Active agents</span></div><div><b>${tot}</b><span>Leads ng team</span></div><div><b>${fu}</b><span>Follow-ups</span></div><div><b>14</b><span>Trippings</span></div>`;
+ const mx=Math.max(...team.map(a=>a[1]),60);
+ $('#agents').innerHTML=team.map(([n,f,l])=>`<div class="ag ${f<40?'low':''}"><b>${n}</b><div class="b"><i style="width:${f/mx*100}%"></i></div><em>${f} follow-ups · ${l} leads</em></div>`).join('');
+}
+$('#offboard').addEventListener('click',e=>{
+ const r=team.find(a=>a[0]==='Rico');if(!r)return;
+ team=team.filter(a=>a!==r);team[0][2]+=r[2];renderTeam();
+ $('#protTxt').textContent=`Umalis si Rico. Ang ${r[2]} leads niya, kasama ang buong usapan, ay inilipat kay Ana. Walang nawala.`;
+ e.target.disabled=true;e.target.textContent='Na-offboard';
+});
+renderTeam();
+
+/* features */
+const F=[
+ ['Lead management',[['All-in-One Lead Inbox','FB, Messenger, TikTok, Viber, SMS at website, isang inbox lang.'],['Auto-Capture','Kahit “HM?” lang ang comment, auto-pasok sa CRM mo.'],['Lead Tagging','Hot, Warm, Cold, For Tripping, Reserved, Sold.'],['Lead History','Lahat ng usapan naka-record. Magpalit ka man ng phone.']]],
+ ['Listing at posting',[['1-Click Upload','Isang upload: FB Marketplace, 20 FB Groups, TikTok at mini-website.'],['Ready-Made Captions','Templates para sa RFO, NON-RFO, Promo at Christmas Deals.'],['Auto Computation','Sample computation para sa Pag-IBIG, bank o in-house.'],['Photo Enhancer','Auto-ayos ng litrato para mukhang pang-ads.']]],
+ ['Personal branding',[['Mini-Website per Agent','May listings, reviews at Book Tripping button. Walang coding.'],['Digital Business Card','QR code lang, saved agad ang number mo.'],['Agent Portfolio','Auto-ipon ng sold units mo, pang-flex sa client.']]],
+ ['Broker at team',[['Team Dashboard','Kita mo kung sino masipag mag-follow up.'],['Lead Protection','Pag umalis ang agent, naiiwan ang leads kay broker.'],['Inventory Sync','Real-time: RFO pa ba o Sold na ang unit.']]]
+];
+const star=['Auto follow-up, ang pinaka-benta',[['Smart Auto-Reply','Reply agad sa loob ng 10 segundo, kahit tulog ka.'],['Day 1, 3, 7 Sequence','Auto-send ng computation, promo at tripping invite.'],['Follow-Up Reminder','“Boss, 3 days mo nang hindi na-follow up si Maria.”'],['Tripping Scheduler','Auto-book at auto-remind kay buyer via SMS o Messenger.']]];
+const col=([h,items],cls='')=>`<section class="${cls}"><h3>${h}</h3><ul>${items.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul></section>`;
+$('#feat').innerHTML=col(star,'star')+F.map(f=>col(f)).join('');
+
+/* pricing */
+const plans=[
+ ['Starter',499,'Para sa bagong agent',['10 listings','Lead Inbox (lahat ng channels)','Smart Auto-Reply','Lead tagging at history'],false],
+ ['Pro',999,'Para sa seryosong agent',['Unlimited listings','Lahat ng nasa Starter','1-Click Auto-Posting','Smart Follow-Up (Day 1, 3, 7)','Mini-Website at Digital Card','Auto Computation Generator'],true],
+ ['Broker / Team',2499,'Hanggang 10 agents',['Lahat ng nasa Pro, para sa 10 agents','Team Dashboard','Lead Protection','Inventory Sync'],false]
+];
+let annual=false;
+function renderPlans(){
+ $('#plans').innerHTML=plans.map(([n,p,s,f,b],i)=>`<div class="plan ${b?'best':''}"><h3>${n}</h3><span class="mute">${s}</span><div class="price">${annual?peso(p*10):peso(p)}<small>/${annual?'taon':'buwan'}</small></div><span class="small">${annual?'Katumbas ng '+peso(p*10/12)+'/buwan. Libre ang 2 buwan.':'Billed monthly, auto-renew'}</span><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><button type="button" class="${b?'btn':'ghost'}" data-plan="${i}">Simulan ang ${n.split(' ')[0]}</button></div>`).join('');
+ $('#mon').setAttribute('aria-pressed',!annual);$('#ann').setAttribute('aria-pressed',annual);
+}
+$('#mon').onclick=()=>{annual=false;renderPlans()};$('#ann').onclick=()=>{annual=true;renderPlans()};
+$('#plans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;const p=plans[+b.dataset.plan];
+ $('#dTitle').textContent='Simulan ang '+p[0];$('#dSub').textContent=`${annual?peso(p[1]*10)+'/taon':peso(p[1])+'/buwan'} pagkatapos ng 7-day free trial.`;
+ const d=$('#dlg');d.showModal?d.showModal():d.setAttribute('open','')});
+$('#dClose').onclick=()=>$('#dlg').close();
+$('#dform').addEventListener('submit',e=>{e.preventDefault();$('#dlg').close();toast('Salamat, '+($('#dName').value.split(' ')[0]||'Boss')+'! Prototype pa lang ito, walang sinisingil.')});
+renderPlans();
+
+/* faq */
+const Q=[
+ ['Kailangan ko ba ng tech skills?','Hindi. Kung marunong kang mag-post sa Facebook, kaya mo ang HomeBuyer ni Juan. Ang mini-website mo ay ready na pagka-sign up.'],
+ ['Paano gumagana ang auto-renew?','I-link mo ang GCash, Maya o card. Automatic ang singil bawat buwan o taon para hindi maputol ang auto follow-up mo.'],
+ ['Pwede ba akong mag-cancel?','Oo, anytime at walang lock-in contract. Pero hihinto ang auto follow-up at access sa leads at history mo pag nag-cancel ka.'],
+ ['Ano ang mangyayari sa leads pag umalis ang agent sa team?','Sa Broker / Team plan, naiiwan sa broker ang lahat ng leads at usapan. Pwede itong ilipat sa ibang agent sa isang click.'],
+ ['Anong developers o projects ang supported?','Kahit anong listing: house and lot, condo, lot only, RFO o pre-selling. Ikaw ang mag-a-upload ng details at photos.']
+];
+$('#faqs').innerHTML=Q.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
