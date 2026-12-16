@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { normalizePH } from "@/lib/phone";
+import { normalizePH, displayPH } from "@/lib/phone";
 import { sendSms } from "@/lib/sms";
 import { scheduleFollowups } from "@/lib/followups";
 import { TAGS, SOURCES } from "@/lib/types";
@@ -110,4 +110,31 @@ export async function signOut() {
   const supabase = await createClient();
   await supabase.auth.signOut();
   redirect("/login");
+}
+
+export type ProfileState = { ok?: boolean; error?: string };
+
+/** Update the signed-in agent's public profile (shown on the mini-site). */
+export async function saveProfile(_prev: ProfileState, f: FormData): Promise<ProfileState> {
+  const { supabase, agent } = await me();
+  const full_name = str(f, "full_name", 80);
+  if (!full_name) return { error: "Ilagay ang pangalan." };
+  const rawSms = str(f, "phone", 20);
+  const sms = normalizePH(rawSms);
+  if (rawSms && !sms) return { error: "Mali ang mobile number. Halimbawa: 0917 123 4567" };
+  const email = str(f, "email", 120);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Mali ang email." };
+  const { error } = await supabase.from("agents").update({
+    full_name,
+    title: str(f, "title", 80) || null,
+    phone: sms ? displayPH(sms) : null,
+    sms_number: sms,
+    email: email || null,
+    office: str(f, "office", 200) || null,
+    bio: str(f, "bio", 600) || null,
+  }).eq("id", agent.id);
+  if (error) return { error: "Hindi na-save: " + error.message };
+  revalidatePath("/dashboard", "layout");
+  revalidatePath(`/sites/${agent.slug}`);
+  return { ok: true };
 }

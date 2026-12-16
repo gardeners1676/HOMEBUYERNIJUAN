@@ -16,6 +16,7 @@ export default async function DashLayout({ children }: LayoutProps<"/dashboard">
         <div className="brand"><i>H</i>HomeBuyer ni Juan</div>
         <Link href="/dashboard">Lead Inbox</Link>
         <Link href="/dashboard/followups">Auto Follow-Up</Link>
+        <Link href="/dashboard/profile">Agent profile</Link>
         <Link href="/dashboard/account">Account</Link>
         {agent && <a href={process.env.SITE_ON_SUBDOMAIN ? `https://${agent.slug}.${root}` : `/sites/${agent.slug}`} target="_blank">Mini-site ko</a>}
         <form action={signOut}><button type="submit" style={{ marginTop: 8 }}>Log out</button></form>
@@ -24,7 +25,7 @@ export default async function DashLayout({ children }: LayoutProps<"/dashboard">
         {agent ? children : (
           <div className="card">
             <h1>Wala pang agent profile</h1>
-            <p className="muted">Naka-login ka, pero walang agent na naka-link sa email mo. Siguraduhing pareho ang email mo sa agents table (tingnan ang README).</p>
+            <p className="muted">Naka-login ka bilang <b>{user?.email}</b>, pero wala pang agent profile na naka-link sa email na ito. I-send mo ang email na ito kay Claude para ma-link.</p>
           </div>
         )}
       </main>
