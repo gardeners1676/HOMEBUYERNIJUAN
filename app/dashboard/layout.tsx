@@ -13,7 +13,8 @@ export default async function DashLayout({ children }: LayoutProps<"/dashboard">
         <div className="brand"><i>H</i>HomeBuyer ni Juan</div>
         <Link href="/dashboard">Lead Inbox</Link>
         <Link href="/dashboard/followups">Auto Follow-Up</Link>
-        {agent && <a href={`https://${agent.slug}.${root}`}>Mini-site ko</a>}
+        <Link href="/dashboard/account">Account</Link>
+        {agent && <a href={process.env.SITE_ON_SUBDOMAIN ? `https://${agent.slug}.${root}` : `/sites/${agent.slug}`} target="_blank">Mini-site ko</a>}
         <form action={signOut}><button type="submit" style={{ marginTop: 8 }}>Log out</button></form>
       </aside>
       <main className="page">
