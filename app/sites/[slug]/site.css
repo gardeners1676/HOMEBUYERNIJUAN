@@ -136,3 +136,5 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .num{font-size:22px;font-variant-numeric:lining-nums}
 .heroimg img{object-position:center 100%}
 .grid .g0 img{object-position:center 80%}
+nav .btn{white-space:nowrap}
+@media(max-width:480px){nav .in{gap:10px}nav .btn{padding:0 14px;font-size:12px;letter-spacing:.04em}.me .url{display:none}.me b{font-size:19px}}
