@@ -11,6 +11,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   const db = createAdmin();
+  if (!db) return NextResponse.json({ error: "SUPABASE_SECRET_KEY is not set yet" }, { status: 503 });
   const now = new Date().toISOString();
   let sent = 0, skipped = 0, failed = 0, reminders = 0;
 

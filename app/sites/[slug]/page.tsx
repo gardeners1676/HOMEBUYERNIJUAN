@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import qrcode from "qrcode-generator";
-import { createAdmin } from "@/lib/supabase/admin";
+import { createPublic } from "@/lib/supabase/public";
 import type { Agent, Listing } from "@/lib/types";
 import Calculator from "./Calculator";
 import BookingForm from "./BookingForm";
 import "./site.css";
 
 async function load(slug: string) {
-  const db = createAdmin();
+  const db = createPublic();
   const { data: agent } = await db.from("agents")
     .select("id, slug, full_name, title, phone, sms_number, email, office, bio").eq("slug", slug).maybeSingle();
   if (!agent) return null;

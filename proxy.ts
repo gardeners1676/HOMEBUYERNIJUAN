@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "@/lib/config";
 import { createServerClient } from "@supabase/ssr";
 
 const RESERVED = new Set(["www", "app", "api", "admin", "dashboard"]);
@@ -25,8 +26,8 @@ export async function proxy(req: NextRequest) {
   if (url.pathname.startsWith("/dashboard")) {
     let res = NextResponse.next({ request: req });
     const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY,
       {
         cookies: {
           getAll: () => req.cookies.getAll(),

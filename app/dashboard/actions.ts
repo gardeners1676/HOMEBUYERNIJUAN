@@ -2,7 +2,6 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { createAdmin } from "@/lib/supabase/admin";
 import { normalizePH } from "@/lib/phone";
 import { sendSms } from "@/lib/sms";
 import { scheduleFollowups } from "@/lib/followups";
@@ -29,7 +28,7 @@ export async function addLead(f: FormData) {
   }).select("id").single();
   const first = str(f, "message", 1000);
   if (lead && first) await supabase.from("messages").insert({ agent_id: agent.id, lead_id: lead.id, direction: "in", channel: source, body: first });
-  if (lead && consent && phone) await scheduleFollowups(createAdmin(), agent.id, lead.id);
+  if (lead && consent && phone) await scheduleFollowups(supabase, agent.id, lead.id);
   revalidatePath("/dashboard");
   if (lead) redirect(`/dashboard/leads/${lead.id}`);
 }
@@ -42,7 +41,7 @@ export async function setTag(f: FormData) {
   await supabase.from("leads").update({ tag }).eq("id", id);
   // Closed or cold leads stop receiving the automatic sequence.
   if (["Reserved", "Sold", "Cold"].includes(tag))
-    await createAdmin().from("followup_jobs").update({ status: "skipped" }).eq("lead_id", id).eq("status", "queued");
+    await supabase.from("followup_jobs").update({ status: "skipped" }).eq("lead_id", id).eq("status", "queued");
   revalidatePath(`/dashboard/leads/${id}`);
 }
 

@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
-import { createAdmin } from "@/lib/supabase/admin";
+import { createPublic } from "@/lib/supabase/public";
 import { normalizePH, displayPH } from "@/lib/phone";
 import { sendSms, fill } from "@/lib/sms";
-import { scheduleFollowups } from "@/lib/followups";
 
 const s = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -24,44 +23,28 @@ export async function POST(req: Request) {
 
   const name = s(b.name, 80), phone = normalizePH(s(b.phone, 20)), slug = s(b.slug, 40);
   const date = s(b.date, 10), unit = s(b.unit, 40), time = s(b.time, 40), msg = s(b.message, 1000);
-  const email = s(b.email, 120) || null, consent = b.consent === true;
+  const consent = b.consent === true;
   if (!name || !phone || !slug || !/^\d{4}-\d{2}-\d{2}$/.test(date))
     return NextResponse.json({ error: "Pakikumpleto ang pangalan, tamang mobile number (09XX) at petsa." }, { status: 400 });
 
-  const db = createAdmin();
-  const { data: agent } = await db.from("agents").select("id, full_name, phone, sms_number").eq("slug", slug).single();
-  if (!agent) return NextResponse.json({ error: "Agent not found" }, { status: 404 });
-  const { data: listing } = await db.from("listings").select("id, project")
-    .eq("agent_id", agent.id).eq("is_published", true).order("sort").limit(1).maybeSingle();
-
-  // Same phone = same lead; refresh it to Tripping.
-  const { data: lead, error: le } = await db.from("leads").upsert({
-    agent_id: agent.id, listing_id: listing?.id ?? null, name, phone, email, source: "website",
-    tag: "Tripping", sms_opt_in: consent, last_contact_at: new Date().toISOString(),
-  }, { onConflict: "agent_id,phone" }).select("id").single();
-  if (le || !lead) return NextResponse.json({ error: "Hindi na-save. Subukan ulit." }, { status: 500 });
-
-  await db.from("bookings").insert({
-    agent_id: agent.id, lead_id: lead.id, listing_id: listing?.id ?? null,
-    unit_type: unit, preferred_date: date, preferred_time: time, message: msg || null,
+  // One database function saves the lead, booking, message and follow-up queue.
+  const { data, error } = await createPublic().rpc("submit_booking", {
+    p_slug: slug, p_name: name, p_phone: phone, p_email: s(b.email, 120) || null, p_unit: unit,
+    p_date: date, p_time: time, p_message: msg || null, p_consent: consent,
   });
-  const summary = `Tripping request: ${unit || "unit"} on ${date}, ${time}.${msg ? " Message: " + msg : ""}`;
-  await db.from("messages").insert({ agent_id: agent.id, lead_id: lead.id, direction: "in", channel: "website", body: summary });
+  if (error || !data) {
+    console.error("submit_booking failed", error);
+    return NextResponse.json({ error: "Hindi na-save. Subukan ulit." }, { status: 500 });
+  }
+  const r = data as { agent_name: string; agent_phone: string | null; agent_sms: string | null; project: string | null; step0: string | null };
 
   // Alert the agent right away.
-  if (agent.sms_number)
-    await sendSms(agent.sms_number, `HomeBuyer ni Juan: Bagong tripping request! ${name} (${displayPH(phone)}), ${unit}, ${date} ${time}.`);
+  if (r.agent_sms)
+    await sendSms(r.agent_sms, `HomeBuyer ni Juan: Bagong tripping request! ${name} (${displayPH(phone)}), ${unit}, ${date} ${time}.`);
 
-  // Instant reply + Day 1/3/7 sequence, only with the buyer's consent.
-  if (consent) {
-    const { data: step0 } = await db.from("followup_steps").select("body")
-      .eq("agent_id", agent.id).eq("day_offset", 0).eq("active", true).maybeSingle();
-    if (step0) {
-      const text = fill(step0.body, { name: name.split(" ")[0], agent: agent.full_name, project: listing?.project ?? "", phone: agent.phone ?? "" });
-      const r = await sendSms(phone, text);
-      if (r.ok) await db.from("messages").insert({ agent_id: agent.id, lead_id: lead.id, direction: "auto", channel: "sms", body: text });
-    }
-    await scheduleFollowups(db, agent.id, lead.id);
-  }
+  // Instant reply to the buyer, only with consent.
+  if (consent && r.step0)
+    await sendSms(phone, fill(r.step0, { name: name.split(" ")[0], agent: r.agent_name, project: r.project ?? "", phone: r.agent_phone ?? "" }));
+
   return NextResponse.json({ ok: true });
 }
