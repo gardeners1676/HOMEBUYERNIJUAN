@@ -6,7 +6,8 @@ h1{font-size:28px;font-weight:500}h2{font-size:20px;font-weight:500}
 input,select,textarea,button{font:inherit;color:inherit}
 input,select,textarea{font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
-button.primary{background:var(--pink);border-color:var(--pink);color:#fff}
+button.primary{background:#0b2a5b;border-color:#0b2a5b;color:#fff}
+@media (prefers-color-scheme:dark){button.primary{background:#2f5fa8;border-color:#2f5fa8}}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
 @media(max-width:760px){.shell{grid-template-columns:minmax(0,1fr)}}
@@ -48,3 +49,4 @@ main.page{padding:clamp(16px,3vw,32px);max-width:1100px;width:100%}
 .step b{font-family:Outfit;font-size:24px;color:var(--sky)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.side{flex-wrap:nowrap;overflow-x:auto;gap:2px;padding:10px 12px;scrollbar-width:none}.side .brand{margin:0 8px 0 0;flex:none}.side .brand{font-size:0;gap:0}.side a,.side form{flex:none;white-space:nowrap}.side form button{margin-top:0!important}}
