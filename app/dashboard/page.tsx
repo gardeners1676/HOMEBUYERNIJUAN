@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { TAGS, SOURCES, ACTIVE_TAGS, type Lead } from "@/lib/types";
-import { addLead } from "./actions";
+import { TAGS, ACTIVE_TAGS, type Lead } from "@/lib/types";
+import AddLeadForm from "./AddLeadForm";
 
 const daysSince = (iso: string) => Math.floor((Date.now() - Date.parse(iso)) / 86400000);
 
@@ -57,14 +57,7 @@ export default async function Inbox({ searchParams }: PageProps<"/dashboard">) {
         <section className="card">
           <h2>Add lead</h2>
           <p className="muted">Galing Messenger, FB comment o TikTok? I-paste dito para may record at follow-up.</p>
-          <form action={addLead} className="stack">
-            <input name="name" placeholder="Pangalan" required aria-label="Name" />
-            <input name="phone" placeholder="09XX XXX XXXX (optional)" inputMode="tel" aria-label="Mobile" />
-            <select name="source" aria-label="Source" defaultValue="messenger">{SOURCES.map((s) => <option key={s}>{s}</option>)}</select>
-            <textarea name="message" rows={3} placeholder="Unang message niya, hal. “HM po?”" aria-label="First message" />
-            <label className="row muted" style={{ flexWrap: "nowrap" }}><input type="checkbox" name="consent" style={{ width: "auto", flex: "none" }} /> Pumayag siya sa SMS follow-ups</label>
-            <button className="primary" type="submit">Save lead</button>
-          </form>
+          <AddLeadForm />
         </section>
       </div>
     </>

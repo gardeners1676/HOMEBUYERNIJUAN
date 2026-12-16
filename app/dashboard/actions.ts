@@ -9,28 +9,43 @@ import { TAGS, SOURCES } from "@/lib/types";
 
 async function me() {
   const supabase = await createClient();
-  const { data: agent } = await supabase.from("agents").select("id, slug, full_name").single();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  // Agents are publicly readable (for mini-sites), so pick the signed-in agent explicitly.
+  const { data: agent } = await supabase.from("agents").select("id, slug, full_name").eq("user_id", user.id).maybeSingle();
   if (!agent) redirect("/login");
   return { supabase, agent };
 }
 const str = (f: FormData, k: string, max = 500) => String(f.get(k) ?? "").trim().slice(0, max);
 
 /** Manually add a lead (e.g. from a Messenger or FB comment) until those channels are connected. */
-export async function addLead(f: FormData) {
+export type AddLeadState = { error?: string };
+
+export async function addLead(_prev: AddLeadState, f: FormData): Promise<AddLeadState> {
   const { supabase, agent } = await me();
   const name = str(f, "name", 80);
-  if (!name) return;
+  if (!name) return { error: "Ilagay ang pangalan." };
   const source = (SOURCES as readonly string[]).includes(str(f, "source")) ? str(f, "source") : "other";
-  const phone = normalizePH(str(f, "phone", 20));
+  const rawPhone = str(f, "phone", 20);
+  const phone = normalizePH(rawPhone);
+  if (rawPhone && !phone) return { error: "Mali ang mobile number. Halimbawa: 0917 123 4567" };
   const consent = f.get("consent") === "on";
-  const { data: lead } = await supabase.from("leads").insert({
+
+  // Same number already saved: open that lead instead of failing on the duplicate.
+  if (phone) {
+    const { data: existing } = await supabase.from("leads").select("id").eq("agent_id", agent.id).eq("phone", phone).maybeSingle();
+    if (existing) redirect(`/dashboard/leads/${existing.id}`);
+  }
+
+  const { data: lead, error } = await supabase.from("leads").insert({
     agent_id: agent.id, name, phone, source, tag: "Hot", sms_opt_in: consent && !!phone,
   }).select("id").single();
+  if (error || !lead) return { error: "Hindi na-save: " + (error?.message ?? "unknown error") };
   const first = str(f, "message", 1000);
-  if (lead && first) await supabase.from("messages").insert({ agent_id: agent.id, lead_id: lead.id, direction: "in", channel: source, body: first });
-  if (lead && consent && phone) await scheduleFollowups(supabase, agent.id, lead.id);
+  if (first) await supabase.from("messages").insert({ agent_id: agent.id, lead_id: lead.id, direction: "in", channel: source, body: first });
+  if (consent && phone) await scheduleFollowups(supabase, agent.id, lead.id);
   revalidatePath("/dashboard");
-  if (lead) redirect(`/dashboard/leads/${lead.id}`);
+  redirect(`/dashboard/leads/${lead.id}`);
 }
 
 export async function setTag(f: FormData) {

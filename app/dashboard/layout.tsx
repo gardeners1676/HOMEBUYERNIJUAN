@@ -5,7 +5,10 @@ import "./dash.css";
 
 export default async function DashLayout({ children }: LayoutProps<"/dashboard">) {
   const supabase = await createClient();
-  const { data: agent } = await supabase.from("agents").select("slug, full_name").maybeSingle();
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: agent } = user
+    ? await supabase.from("agents").select("slug, full_name").eq("user_id", user.id).maybeSingle()
+    : { data: null };
   const root = process.env.ROOT_DOMAIN ?? "homebuyernijuan.ph";
   return (
     <div className="shell">
