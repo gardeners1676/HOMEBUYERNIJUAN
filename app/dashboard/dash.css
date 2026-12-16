@@ -15,7 +15,7 @@ button.primary{background:var(--pink);border-color:var(--pink);color:#fff}
 .side a{text-decoration:none;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
 .side a:hover{background:var(--bg)}
 .brand{font-family:Outfit;font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.brand i{width:26px;height:26px;border-radius:8px;background:var(--pink);color:#fff;display:inline-grid;place-items:center;font-style:normal;font-size:14px}
+.brand i{width:26px;height:26px;border-radius:8px;background:#0b2a5b;box-shadow:0 0 0 1px light-dark(transparent,#8fb3e0);color:#fff;display:inline-grid;place-items:center;font-style:normal;font-size:14px}
 main.page{padding:clamp(16px,3vw,32px);max-width:1100px;width:100%}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
