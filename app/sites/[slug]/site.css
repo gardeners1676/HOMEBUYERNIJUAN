@@ -132,3 +132,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}
 .consent input{width:auto;margin-top:4px}
+.form label.consent{text-transform:none;letter-spacing:0;font-weight:400;font-size:14px}
+.num{font-size:22px;font-variant-numeric:lining-nums}
+.heroimg img{object-position:center 100%}
+.grid .g0 img{object-position:center 80%}
