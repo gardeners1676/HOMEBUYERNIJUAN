@@ -6,7 +6,8 @@ export const maxDuration = 60;
 
 /** Daily job (vercel.json): send due follow-ups, then text each agent their overdue leads. */
 export async function GET(req: Request) {
-  if (req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`)
+  const secret = process.env.CRON_SECRET;
+  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`)
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   const db = createAdmin();
