@@ -27,7 +27,7 @@ export default function Calculator({ cfg, start, label }: { cfg: CalcConfig; sta
     ["Bank rate (indicative)", (r.rate * 100).toFixed(2) + "%"], ["Period", r.n + " months"],
     ["Monthly amortization", php(r.am), true], ["Required monthly income", php(r.am / cfg.income), true],
   ];
-  const parts: [string, number, string][] = [["TCP", r.t, "#0f7fa6"], ["VAT", r.vat, "#4fc3e6"], ["Fees", r.misc + r.bank, "#f4d9a6"]];
+  const parts: [string, number, string][] = [["TCP", r.t, "#0b2a5b"], ["VAT", r.vat, "#a8865a"], ["Fees", r.misc + r.bank, "#d9c9ac"]];
 
   const group = (k: keyof typeof st, vals: number[], fmt: (v: number) => string, title: string) => (
     <>
