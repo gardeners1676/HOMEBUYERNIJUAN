@@ -57,6 +57,7 @@ export async function setTag(f: FormData) {
   // Closed or cold leads stop receiving the automatic sequence.
   if (["Reserved", "Sold", "Cold"].includes(tag))
     await supabase.from("followup_jobs").update({ status: "skipped" }).eq("lead_id", id).eq("status", "queued");
+  revalidatePath("/dashboard");
   revalidatePath(`/dashboard/leads/${id}`);
 }
 

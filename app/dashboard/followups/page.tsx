@@ -3,6 +3,7 @@ import { saveSteps } from "../actions";
 
 const DAYS = [0, 1, 3, 7];
 const LABEL: Record<number, string> = { 0: "Instant reply pagka-book", 1: "Day 1", 3: "Day 3", 7: "Day 7" };
+import SaveButton from "../SaveButton";
 
 export default async function Followups() {
   const supabase = await createClient();
@@ -26,7 +27,7 @@ export default async function Followups() {
             </div>
           );
         })}
-        <button className="primary" type="submit" style={{ marginTop: 12 }}>Save sequence</button>
+        <SaveButton className="primary" style={{ marginTop: 12 }}>Save sequence</SaveButton>
       </form>
     </>
   );

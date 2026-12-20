@@ -50,3 +50,6 @@ main.page{padding:clamp(16px,3vw,32px);max-width:1100px;width:100%}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 @media(max-width:760px){.side{flex-wrap:nowrap;overflow-x:auto;gap:2px;padding:10px 12px;scrollbar-width:none}.side .brand{margin:0 8px 0 0;flex:none}.side .brand{font-size:0;gap:0}.side a,.side form{flex:none;white-space:nowrap}.side form button{margin-top:0!important}}
+.msgs{max-height:420px;overflow-y:auto;display:flex;flex-direction:column-reverse}
+button.saved{background:#14a46c;border-color:#14a46c;color:#fff}
+button:disabled{opacity:.7;cursor:progress}

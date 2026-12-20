@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { displayPH } from "@/lib/phone";
 import { TAGS, type Lead } from "@/lib/types";
 import { setTag, logMessage, markContacted, setBooking } from "../../actions";
+import SaveButton from "../../SaveButton";
 
 type Msg = { id: string; direction: string; channel: string; body: string; created_at: string };
 type Booking = { id: string; unit_type: string | null; preferred_date: string | null; preferred_time: string | null; status: string };
@@ -34,7 +35,7 @@ export default async function LeadPage({ params }: PageProps<"/dashboard/leads/[
             <form action={setTag} className="row" style={{ flex: "0 1 260px" }}>
               <input type="hidden" name="id" value={l.id} />
               <select name="tag" defaultValue={l.tag} aria-label="Tag">{TAGS.map((t) => <option key={t}>{t}</option>)}</select>
-              <button type="submit" style={{ flex: "none" }}>Save</button>
+              <SaveButton style={{ flex: "none" }}>Save</SaveButton>
             </form>
           </div>
           <p className="muted">
@@ -42,7 +43,7 @@ export default async function LeadPage({ params }: PageProps<"/dashboard/leads/[
             {l.sms_opt_in ? " · SMS OK" : " · walang SMS consent"}
           </p>
           <div className="msgs">
-            {((msgs ?? []) as Msg[]).map((m) => (
+            {((msgs ?? []) as Msg[]).slice().reverse().map((m) => (
               <div key={m.id} className={`m ${m.direction}`}>{m.body}<small>{LABEL[m.direction]} · {m.channel} · {fmt(m.created_at)}</small></div>
             ))}
             {!msgs?.length && <p className="muted">Wala pang usapan.</p>}
@@ -60,12 +61,12 @@ export default async function LeadPage({ params }: PageProps<"/dashboard/leads/[
               <select name="channel" defaultValue={l.source} aria-label="Channel">
                 {["messenger", "facebook", "tiktok", "viber", "sms", "call", "walk-in", "website", "other"].map((c) => <option key={c}>{c}</option>)}
               </select>
-              <button className="primary" type="submit">Save</button>
+              <SaveButton className="primary">Save</SaveButton>
             </div>
           </form>
           <form action={markContacted} style={{ marginTop: 8 }}>
             <input type="hidden" name="id" value={l.id} />
-            <button type="submit">Na-follow up ko na (call/chat)</button>
+            <SaveButton done="✓ Na-record">Na-follow up ko na (call/chat)</SaveButton>
           </form>
         </section>
         <aside className="stack">
@@ -77,7 +78,7 @@ export default async function LeadPage({ params }: PageProps<"/dashboard/leads/[
                 <b>{b.preferred_date} · {b.preferred_time}</b><span className="muted">{b.unit_type}</span>
                 <div className="row">
                   <select name="status" defaultValue={b.status} aria-label="Status">{["pending", "confirmed", "done", "no-show", "cancelled"].map((s) => <option key={s}>{s}</option>)}</select>
-                  <button type="submit" style={{ flex: "none" }}>Update</button>
+                  <SaveButton style={{ flex: "none" }}>Update</SaveButton>
                 </div>
               </form>
             ))}
