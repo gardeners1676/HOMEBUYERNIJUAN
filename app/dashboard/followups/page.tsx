@@ -21,8 +21,8 @@ export default async function Followups() {
               <b>{d === 0 ? "0" : "D" + d}</b>
               <div className="stack">
                 <label htmlFor={`b${d}`} className="muted">{LABEL[d]}</label>
-                <textarea id={`b${d}`} name={`body${d}`} rows={3} maxLength={480} defaultValue={s?.body ?? ""} />
-                <label className="row muted" style={{ flexWrap: "nowrap" }}><input type="checkbox" name={`active${d}`} defaultChecked={s?.active ?? true} style={{ width: "auto", flex: "none" }} /> Active</label>
+                <textarea key={s?.body ?? ""} id={`b${d}`} name={`body${d}`} rows={3} maxLength={480} defaultValue={s?.body ?? ""} />
+                <label className="row muted" style={{ flexWrap: "nowrap" }}><input key={String(s?.active ?? true)} type="checkbox" name={`active${d}`} defaultChecked={s?.active ?? true} style={{ width: "auto", flex: "none" }} /> Active</label>
               </div>
             </div>
           );

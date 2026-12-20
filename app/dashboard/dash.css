@@ -5,7 +5,7 @@ h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em
 h1{font-size:28px;font-weight:500}h2{font-size:20px;font-weight:500}
 input,select,textarea,button{font:inherit;color:inherit}
 input,select,textarea{font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+button{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
 button.primary{background:#0b2a5b;border-color:#0b2a5b;color:#fff}
 @media (prefers-color-scheme:dark){button.primary{background:#2f5fa8;border-color:#2f5fa8}}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}

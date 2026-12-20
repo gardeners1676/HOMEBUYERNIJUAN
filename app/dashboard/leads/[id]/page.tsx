@@ -34,7 +34,7 @@ export default async function LeadPage({ params }: PageProps<"/dashboard/leads/[
             <h1 style={{ margin: 0, flex: "1 1 auto" }}>{l.name}</h1>
             <form action={setTag} className="row" style={{ flex: "0 1 260px" }}>
               <input type="hidden" name="id" value={l.id} />
-              <select name="tag" defaultValue={l.tag} aria-label="Tag">{TAGS.map((t) => <option key={t}>{t}</option>)}</select>
+              <select key={l.tag} name="tag" defaultValue={l.tag} aria-label="Tag">{TAGS.map((t) => <option key={t}>{t}</option>)}</select>
               <SaveButton style={{ flex: "none" }}>Save</SaveButton>
             </form>
           </div>
@@ -77,7 +77,7 @@ export default async function LeadPage({ params }: PageProps<"/dashboard/leads/[
                 <input type="hidden" name="id" value={b.id} /><input type="hidden" name="lead" value={l.id} />
                 <b>{b.preferred_date} · {b.preferred_time}</b><span className="muted">{b.unit_type}</span>
                 <div className="row">
-                  <select name="status" defaultValue={b.status} aria-label="Status">{["pending", "confirmed", "done", "no-show", "cancelled"].map((s) => <option key={s}>{s}</option>)}</select>
+                  <select key={b.status} name="status" defaultValue={b.status} aria-label="Status">{["pending", "confirmed", "done", "no-show", "cancelled"].map((s) => <option key={s}>{s}</option>)}</select>
                   <SaveButton style={{ flex: "none" }}>Update</SaveButton>
                 </div>
               </form>
